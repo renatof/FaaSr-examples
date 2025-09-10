@@ -7,8 +7,8 @@ def compute_sum(folder, input1, input2, output):
     and writes the result to output.csv.
     Assumes both files have the same header row and structure.
     """
-    FaaSr_py.faasr_get_file(local_file="input1.csv", remote_folder=folder, remote_file=input1)
-    FaaSr_py.faasr_get_file(local_file="input2.csv", remote_folder=folder, remote_file=input2)
+    faasr_get_file(local_file="input1.csv", remote_folder=folder, remote_file=input1)
+    faasr_get_file(local_file="input2.csv", remote_folder=folder, remote_file=input2)
   
     with open("input1.csv", newline="") as f1, open("input2.csv", newline="") as f2:
         reader1 = csv.reader(f1)
@@ -31,4 +31,4 @@ def compute_sum(folder, input1, input2, output):
                 summed_row = [int(a) + int(b) for a, b in zip(row1, row2)]
                 writer.writerow(summed_row)
 
-    FaaSr_py.faasr_put_file(local_file="output.csv", remote_folder=folder, remote_file=output)
+    faasr_put_file(local_file="output.csv", remote_folder=folder, remote_file=output)
