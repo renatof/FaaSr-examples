@@ -1,4 +1,4 @@
-nullstart <- function() {
+nullstart <- function(arg1) {
     # Example function that does nothing but log a short string
     # Can be used, for example, as a start function that triggers concurrent executions
 
